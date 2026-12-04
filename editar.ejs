@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Editar Agendamento - Oficina Mecânica</title>
+</head>
+<body class="pagina-interna">
+    <%- include('../../partials/topo', { paginaAtiva: 'agendamentos' }) %>
+
+
+    <main class="container">
+        <div class="cabecalho-lista">
+            <h2>Editar Agendamento</h2>
+            <a href="/agendamento/lista" class="btn-limpar">Voltar</a>
+        </div>
+
+
+        <div class="form-card">
+            <form action="/agendamento/editar" method="POST">
+                <input type="hidden" name="id" value="<%= dado.id_agendamento %>">
+
+
+                <label for="id_veiculo">Veículo / Cliente</label>
+                <select id="id_veiculo" name="id_veiculo" required style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;">
+                    <% for (let v of veiculos) { %>
+                        <option value="<%= v.id_veiculo %>" <%= v.id_veiculo === dado.id_veiculo ? 'selected' : '' %>>
+                            <%= v.placa %> - <%= v.marca %> <%= v.modelo %> (<%= v.nome_cliente %>)
+                        </option>
+                    <% } %>
+                </select>
+
+
+                <label for="servico">Serviço</label>
+                <input type="text" name="servico" id="servico" required value="<%= dado.servico %>">
+
+
+                <label for="data">Data</label>
+                <input type="date" name="data" id="data" required value="<%= dado.data %>">
+
+
+                <label for="hora">Hora</label>
+                <input type="time" name="hora" id="hora" required value="<%= dado.hora %>">
+
+
+                <button type="submit">Salvar Alterações</button>
+            </form>
+        </div>
+    </main>
+
+
+    <%- include('../../partials/rodape') %>
+</body>
+</html>

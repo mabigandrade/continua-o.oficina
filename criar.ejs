@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Novo Agendamento - Oficina Mecânica</title>
+</head>
+<body class="pagina-interna">
+    <%- include('../../partials/topo', { paginaAtiva: 'agendamentos' }) %>
+
+
+    <main class="container">
+        <div class="cabecalho-lista">
+            <h2>Cadastrar Novo Agendamento</h2>
+            <a href="/agendamento/lista" class="btn-voltar">Voltar à Lista</a>
+        </div>
+
+
+        <div class="form-card">
+            <form action="/agendamento/criar" method="POST">
+                <label for="id_veiculo">Veículo / Cliente:</label>
+                <select id="id_veiculo" name="id_veiculo" required style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;">
+                    <option value="">Selecione o veículo...</option>
+                    <% for (let v of veiculos) { %>
+                        <option value="<%= v.id_veiculo %>">
+                            <%= v.placa %> - <%= v.marca %> <%= v.modelo %> (<%= v.nome_cliente %>)
+                        </option>
+                    <% } %>
+                </select>
+
+
+                <label for="servico">Descrição do Serviço:</label>
+                <input type="text" id="servico" name="servico" required placeholder="Ex: Troca de óleo, revisão de freios...">
+
+
+                <label for="data">Data do Agendamento:</label>
+                <form action="/action_page.php">
+                <label for="birthdaytime">Birthday (date and time):</label>
+                <input type="datetime-local" id="birthdaytime" name="birthdaytime">
+                <input type="submit">
+                </form>
+
+
+                <button type="submit" class="btn-salvar">Salvar</button>
+            </form>
+        </div>
+    </main>
+
+
+    <%- include('../../partials/rodape') %>
+</body>
+</html>
